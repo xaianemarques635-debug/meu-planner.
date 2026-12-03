@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Planner</title>
+<style>
+:root {
+  --bg: #faf7f5;
+  --card: #ffffff;
+  --pink: #d99da9;
+  --dark: #59464d;
+  --soft: #f5e8eb;
+  --green: #829b83;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+header {
+  background: var(--soft);
+  padding: 30px 20px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 30px; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+section {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000008;
+}
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+h3 { font-size: 16px; }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #eadde0;
+  border-radius: 9px;
+  margin: 6px 0 12px;
+  font: inherit;
+}
+textarea { min-height: 65px; resize: vertical; }
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 15px;
+  background: var(--pink);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { opacity: .85; }
+.item {
+  padding: 10px 0;
+  border-bottom: 1px solid #f1e8ea;
+}
+.item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.item input { width: auto; margin: 0; }
+.item input:checked + span {
+  text-decoration: line-through;
+  opacity: .55;
+}
+.water {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.glass {
+  font-size: 27px;
+  background: var(--soft);
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.small { color: #9a858b; font-size: 13px; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9a858b;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♡ Meu Planner ♡</h1>
+  <p>Minha rotina, meus cuidados e minhas conquistas.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>📅 Meu dia</h2>
+  <label>Data:</label>
+  <input type="date" id="date">
+  <p class="small">Organize seu dia com calma e constância.</p>
+</section>
+
+<section>
+  <h2>🍎 Alimentação</h2>
+  <div id="meals"></div>
+</section>
+
+<section>
+  <h2>🥑 Lista de alimentos</h2>
+  <textarea id="foods" placeholder="Escreva os alimentos que deseja incluir na sua rotina..."></textarea>
+  <p class="small">Ideias de alimentos: ovos, leite, iogurte, aveia, banana, arroz, feijão, batata, frango e abacate.</p>
+</section>
+
+<section>
+  <h2>💧 Hidratação</h2>
+  <p>Marque cada copo de água que tomar:</p>
+  <div class="water" id="water"></div>
+  <p id="waterCount">0 copos marcados</p>
+</section>
+
+<section>
+  <h2>💪 Minha rotina de treinos</h2>
+  <div id="training"></div>
+</section>
+
+<section>
+  <h2>🌷 Hábitos diários</h2>
+  <div id="habits"></div>
+</section>
+
+<section>
+  <h2>📝 Minhas observações</h2>
+  <textarea id="notes" placeholder="Anote suas metas, compromissos e observações..."></textarea>
+</section>
+
+<button onclick="save()">Salvar meu planner</button>
+<p class="small" id="status"></p>
+
+</main>
+
+<footer>Feito com carinho para cuidar de mim ♡</footer>
+
+<script>
+const meals = [
+  "Café da manhã",
+  "Lanche da manhã",
+  "Almoço",
+  "Lanche da tarde",
+  "Jantar",
+  "Ceia (se desejar)"
+];
+
+const training = [
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira",
+  "Sábado",
+  "Domingo"
+];
+
+const habits = [
+  "Organizar minha rotina",
+  "Fazer minhas refeições",
+  "Beber água ao longo do dia",
+  "Realizar meu treino ou descanso",
+  "Ter um momento de autocuidado",
+  "Dormir bem"
+];
+
+function createFields(id, items, placeholder) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="item">
+      <label><strong>${item}</strong></label>
+      <input type="text" id="${id}_${i}" placeholder="${placeholder}">
+    </div>
+  `).join("");
+}
+
+function createChecks(id, items) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="item">
+      <label>
+        <input type="checkbox" id="${id}_${i}">
+        <span>${item}
